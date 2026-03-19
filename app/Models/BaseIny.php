@@ -37,6 +37,7 @@ class BaseIny extends Model
         'ciclo_calculado_seg',
         'ciclo_estandar_seg',
         'familia',
+        'figura',
         'dias_corrida_minima',
         'cant_piezas_corrida',
         'pzas_caja',

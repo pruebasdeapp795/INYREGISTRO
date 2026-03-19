@@ -40,186 +40,282 @@
         }
 
         .tabulator-row.tabulator-selectable:hover {
-            background-color: #f0fdf4 !important; /* light green hover */
+            background-color: #f0fdf4 !important;
+            /* light green hover */
         }
     </style>
 @endsection
 
 @section('content')
     <div class="max-w-7xl mx-auto">
-        <div class="flex justify-between items-center mb-6">
-            <h3 class="text-lg font-bold text-slate-800 tracking-tight">Catálogo Maestro</h3>
-            <div class="space-x-3">
-                <button id="show-add-form-btn" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition">
-                    + Nuevo Registro
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Catálogo Maestro</h3>
+                <p class="text-sm text-slate-500 font-medium">Gestión y búsqueda avanzada de moldes</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="show-add-form-btn"
+                    class="inline-flex items-center px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition-all active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Nuevo Registro
                 </button>
             </div>
         </div>
 
-        <!-- Entry Form Section -->
-        <div id="form-section" class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 mb-8 transition-all duration-300 ease-in-out">
-            <h2 id="form-title" class="text-xl font-bold text-gray-800 mb-6 flex items-center">
-                <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        <!-- Advanced Filters Section -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center gap-5">
+            <div class="flex-1 min-w-[300px] relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                </span>
-                Nuevo Registro de Inyección
-            </h2>
+                </div>
+                <input type="text" id="global-search" placeholder="Buscar por código, descripción o SAP..." 
+                    class="block w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+            </div>
 
-            <form id="base-iny-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <input type="hidden" id="entry-id" name="id">
-
-                <!-- Row 1 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">COD DEL MOLDE</label>
-                    <input type="text" name="cod_del_molde" id="cod_del_molde" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700"># DE MOLDES</label>
-                    <input type="text" name="num_de_moldes" id="num_de_moldes" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">COD. ANT.</label>
-                    <input type="text" name="cod_ant" id="cod_ant" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">SAP</label>
-                    <input type="text" name="sap_cod" id="sap_cod" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 ml-2">Familia:</span>
+                    <select id="filter-familia" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-2.5 min-w-[150px] font-medium transition-all">
+                        <option value="">Todas</option>
+                    </select>
                 </div>
 
-                <!-- Row 2 -->
-                <div class="space-y-1 md:col-span-2">
-                    <label class="block text-sm font-semibold text-gray-700">Descripción</label>
-                    <input type="text" name="descripcion" id="descripcion" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Diametro</label>
-                    <input type="text" name="diametro" id="diametro" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">N° de cavidades</label>
-                    <input type="text" name="num_cavidades" id="num_cavidades" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                <div class="flex items-center">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 ml-2">Figura/Descripción:</span>
+                    <select id="filter-figura" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-2.5 min-w-[200px] font-medium transition-all">
+                        <option value="">Todas</option>
+                    </select>
                 </div>
 
-                <!-- Row 3 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclo Desarrollo</label>
-                    <input type="text" name="ciclo_desarrollo" id="ciclo_desarrollo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclo Sugerido FABRICANTE seg.</label>
-                    <input type="text" name="ciclo_sugerido_fabricante" id="ciclo_sugerido_fabricante" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclo Real seg.</label>
-                    <input type="text" name="ciclo_real_seg" id="ciclo_real_seg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclos por hora</label>
-                    <input type="text" name="ciclos_por_hora" id="ciclos_por_hora" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-
-                <!-- Row 4 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Piezas por Hora</label>
-                    <input type="text" name="piezas_por_hora" id="piezas_por_hora" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Piezas por día</label>
-                    <input type="text" name="piezas_por_dia" id="piezas_por_dia" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Peso por Pieza kg.</label>
-                    <input type="text" name="peso_por_pieza_kg" id="peso_por_pieza_kg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Peso Rama kg.</label>
-                    <input type="text" name="peso_rama_kg" id="peso_rama_kg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-
-                <!-- Row 5 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Peso Total Piezas kg.</label>
-                    <input type="text" name="peso_total_piezas_kg" id="peso_total_piezas_kg" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Peso Total Inyeccion kg.</label>
-                    <input type="text" name="peso_total_inyeccion_kg" id="peso_total_inyeccion_kg" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Estimado Inicio y Cuadre kg.</label>
-                    <input type="text" name="estimado_inicio_cuadre_kg" id="estimado_inicio_cuadre_kg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Produccion estimada en kg/h</label>
-                    <input type="text" name="produccion_estimada_kgh" id="produccion_estimada_kgh" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-
-                <!-- Row 6 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">DATO SAP BASE 100</label>
-                    <input type="text" name="dato_sap_base_100" id="dato_sap_base_100" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">ciclo actual año 2022</label>
-                    <input type="text" name="ciclo_actual_año" id="ciclo_actual_año" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">% participación del sprue</label>
-                    <input type="text" name="por_participacion_sprue" id="por_participacion_sprue" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclo Calculado seg.</label>
-                    <input type="text" name="ciclo_calculado_seg" id="ciclo_calculado_seg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-
-                <!-- Row 7 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Ciclo Estandar seg.</label>
-                    <input type="text" name="ciclo_estandar_seg" id="ciclo_estandar_seg" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Familia</label>
-                    <input type="text" name="familia" id="familia" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Dias corrida minima</label>
-                    <input type="text" name="dias_corrida_minima" id="dias_corrida_minima" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Cant. Piezas Corrida minima</label>
-                    <input type="text" name="cant_piezas_corrida" id="cant_piezas_corrida" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-
-                <!-- Row 8 -->
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Pzas / Caja</label>
-                    <input type="text" name="pzas_caja" id="pzas_caja" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Codigo caja</label>
-                    <input type="text" name="codigo_caja" id="codigo_caja" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Cajas por estiba</label>
-                    <input type="text" name="cajas_por_estiba" id="cajas_por_estiba" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 text-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-gray-700">Pzas. / Estiba</label>
-                    <input type="text" name="pzas_por_estiba" id="pzas_por_estiba" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 text-sm">
-                </div>
-
-                <div class="lg:col-span-4 flex justify-end space-x-3 mt-4 border-t pt-6">
-                    <button type="button" id="cancel-btn" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition">
-                        Limpiar / Cancelar
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-bold shadow-md transform active:scale-95 transition">
-                        Guardar Registro
-                    </button>
-                </div>
-            </form>
+                <button id="reset-filters" class="p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all" title="Limpiar filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+            </div>
         </div>
+
+        <!-- Modal for Entry Form -->
+        <div id="form-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                <!-- Backdrop -->
+                <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-filter blur-sm" aria-hidden="true" id="modal-backdrop"></div>
+
+                <!-- Modal Content -->
+                <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-[85vw] sm:w-full border border-slate-200">
+                    <div class="absolute top-4 right-4 focus:ring-2 focus:ring-indigo-500 rounded-full">
+                        <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600 focus:outline-none p-2 rounded-full hover:bg-slate-100 transition">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="p-8">
+                        <h2 id="form-title" class="text-2xl font-bold text-slate-800 mb-8 flex items-center">
+                            <span class="bg-indigo-100 text-indigo-600 p-2.5 rounded-xl mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </span>
+                            Nuevo Registro de Inyección
+                        </h2>
+
+                        <form id="base-iny-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+                            <input type="hidden" id="entry-id" name="id">
+
+                            <!-- Row 1 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">COD DEL MOLDE</label>
+                                <input type="text" name="cod_del_molde" id="cod_del_molde" required
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight"># DE MOLDES</label>
+                                <input type="text" name="num_de_moldes" id="num_de_moldes"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">COD. ANT.</label>
+                                <input type="text" name="cod_ant" id="cod_ant"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">SAP</label>
+                                <input type="text" name="sap_cod" id="sap_cod"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+
+                            <!-- Row 2 -->
+                            <div class="space-y-1.5 md:col-span-2">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Descripción</label>
+                                <input type="text" name="descripcion" id="descripcion" required
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Diametro</label>
+                                <input type="text" name="diametro" id="diametro"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">N° de cavidades</label>
+                                <input type="text" name="num_cavidades" id="num_cavidades"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+
+                            <!-- Row 3 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Ciclo Desarrollo</label>
+                                <input type="text" name="ciclo_desarrollo" id="ciclo_desarrollo"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Ciclo Sugerido FABRICANTE seg.</label>
+                                <input type="text" name="ciclo_sugerido_fabricante" id="ciclo_sugerido_fabricante"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Ciclo Real seg.</label>
+                                <input type="text" name="ciclo_real_seg" id="ciclo_real_seg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Ciclos por hora</label>
+                                <input type="text" name="ciclos_por_hora" id="ciclos_por_hora" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+
+                            <!-- Row 4 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Piezas por Hora</label>
+                                <input type="text" name="piezas_por_hora" id="piezas_por_hora" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Piezas por día</label>
+                                <input type="text" name="piezas_por_dia" id="piezas_por_dia" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Peso por Pieza kg.</label>
+                                <input type="text" name="peso_por_pieza_kg" id="peso_por_pieza_kg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Peso Rama kg.</label>
+                                <input type="text" name="peso_rama_kg" id="peso_rama_kg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+
+                            <!-- Row 5 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Peso Total Piezas kg.</label>
+                                <input type="text" name="peso_total_piezas_kg" id="peso_total_piezas_kg" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Peso Total Inyeccion kg.</label>
+                                <input type="text" name="peso_total_inyeccion_kg" id="peso_total_inyeccion_kg" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Estimado Inicio y Cuadre kg.</label>
+                                <input type="text" name="estimado_inicio_cuadre_kg" id="estimado_inicio_cuadre_kg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Produccion estimada en kg/h</label>
+                                <input type="text" name="produccion_estimada_kgh" id="produccion_estimada_kgh" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+
+                            <!-- Row 6 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">DATO SAP BASE 100</label>
+                                <input type="text" name="dato_sap_base_100" id="dato_sap_base_100" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">ciclo actual año 2022</label>
+                                <input type="text" name="ciclo_actual_año" id="ciclo_actual_año"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">% participación del sprue</label>
+                                <input type="text" name="por_participacion_sprue" id="por_participacion_sprue" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Ciclo Calculado seg.</label>
+                                <input type="text" name="ciclo_calculado_seg" id="ciclo_calculado_seg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+
+                            <!-- Row 7 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Ciclo Estandar seg.</label>
+                                <input type="text" name="ciclo_estandar_seg" id="ciclo_estandar_seg"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Familia</label>
+                                <input type="text" name="familia" id="familia"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Dias corrida minima</label>
+                                <input type="text" name="dias_corrida_minima" id="dias_corrida_minima"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Cant. Piezas Corrida minima</label>
+                                <input type="text" name="cant_piezas_corrida" id="cant_piezas_corrida" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+
+                            <!-- Row 8 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Pzas / Caja</label>
+                                <input type="text" name="pzas_caja" id="pzas_caja"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Codigo caja</label>
+                                <input type="text" name="codigo_caja" id="codigo_caja"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-700 uppercase tracking-tight">Cajas por estiba</label>
+                                <input type="text" name="cajas_por_estiba" id="cajas_por_estiba"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm font-medium">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-sm font-bold text-slate-500 uppercase tracking-tight">Pzas. / Estiba</label>
+                                <input type="text" name="pzas_por_estiba" id="pzas_por_estiba" readonly
+                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-sm font-semibold cursor-not-allowed">
+                            </div>
+
+                            <div class="lg:col-span-4 flex justify-end gap-x-4 mt-8 pt-8 border-t border-slate-100">
+                                <button type="button" id="cancel-btn"
+                                    class="px-6 py-3 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 font-bold transition-all transform active:scale-95">
+                                    Limpiar / Cancelar
+                                </button>
+                                <button type="submit"
+                                    class="px-10 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-bold shadow-lg shadow-indigo-100 transform active:scale-95 transition-all">
+                                    Guardar Registro
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <!-- Grid Section -->
         <div id="data-grid-container" class="relative">
@@ -233,7 +329,7 @@
 
 @section('scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Setup Axios CSRF Token
             axios.defaults.headers.common['X-CSRF-TOKEN'] = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
@@ -256,18 +352,18 @@
             }
 
             // Custom Action Formatters
-            var deleteIcon = function(cell){ 
+            var deleteIcon = function (cell) {
                 return "<button class='text-red-500 hover:text-red-700 transition' title='Eliminar'><svg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' viewBox='0 0 20 20' fill='currentColor'><path fill-rule='evenodd' d='M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z' clip-rule='evenodd' /></svg></button>";
             };
 
-            var editIcon = function(cell){ 
+            var editIcon = function (cell) {
                 return "<button class='text-indigo-600 hover:text-indigo-800 transition' title='Cargar en Formulario'><svg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' viewBox='0 0 20 20' fill='currentColor'><path d='M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z' /></svg></button>";
             };
 
             // Initialize Tabulator with Excel-like functionality
             var table = new Tabulator("#base-iny-table", {
                 ajaxURL: "/api/base-iny",
-                layout: "fitData", 
+                layout: "fitData",
                 height: "600px",
                 history: true,
                 index: "id",
@@ -276,25 +372,28 @@
                 paginationSize: 20,
 
                 columns: [
-                    { title: "ID", field: "id", width: 60, hozAlign: "center", frozen: true, headerSort: false },
-                    { title: "Ver/Edit", formatter: editIcon, width: 80, hozAlign: "center", frozen: true, headerSort: false, cellClick: function(e, cell){
-                        populateForm(cell.getRow().getData());
-                    }},
-                    { title: "Borrar", formatter: deleteIcon, width: 70, hozAlign: "center", frozen: true, headerSort: false, cellClick: function(e, cell){
-                        if(confirm("¿Estás seguro de que deseas borrar este registro?")) {
-                            let id = cell.getRow().getData().id;
-                            axios.delete(`/api/base-iny/${id}`)
-                                .then(response => {
-                                    cell.getRow().delete();
-                                    showToast("Registro eliminado");
-                                })
-                                .catch(error => {
-                                    showToast("Error al eliminar", "error");
-                                });
+                    {
+                        title: "Ver/Edit", formatter: editIcon, width: 80, hozAlign: "center", frozen: true, headerSort: false, cellClick: function (e, cell) {
+                            populateForm(cell.getRow().getData());
                         }
-                    }},
-                    { title: "COD DEL MOLDE", field: "cod_del_molde", editor: "input", width: 140, frozen: true, headerFilter: "input" },
-                    { title: "Descripción", field: "descripcion", editor: "input", minWidth: 250, frozen: true, headerFilter: "input" },
+                    },
+                    {
+                        title: "Borrar", formatter: deleteIcon, width: 70, hozAlign: "center", frozen: true, headerSort: false, cellClick: function (e, cell) {
+                            if (confirm("¿Estás seguro de que deseas borrar este registro?")) {
+                                let id = cell.getRow().getData().id;
+                                axios.delete(`/api/base-iny/${id}`)
+                                    .then(response => {
+                                        cell.getRow().delete();
+                                        showToast("Registro eliminado");
+                                    })
+                                    .catch(error => {
+                                        showToast("Error al eliminar", "error");
+                                    });
+                            }
+                        }
+                    },
+                    { title: "COD DEL MOLDE", field: "cod_del_molde", editor: "input", width: 140, frozen: true },
+                    { title: "Descripción", field: "descripcion", editor: "input", minWidth: 250, frozen: true },
                     { title: "# DE MOLDES", field: "num_de_moldes", editor: "input", width: 130 },
                     { title: "COD. ANT.", field: "cod_ant", editor: "input", width: 120 },
                     { title: "SAP", field: "sap_cod", editor: "input", width: 120 },
@@ -326,6 +425,79 @@
                     { title: "Pzas. / Estiba", field: "pzas_por_estiba", width: 140, hozAlign: "right" },
                 ],
                 placeholder: "No hay datos disponibles"
+            });
+
+            // Register event using .on() which is more reliable in various versions
+            table.on("dataLoaded", function(data) {
+                console.log("Data loaded into grid, count:", data.length);
+                populateFilters(data);
+            });
+
+            // Filter logic
+            function updateFilters() {
+                const search = document.getElementById('global-search').value.toLowerCase().trim();
+                const familia = document.getElementById('filter-familia').value;
+                const figura = document.getElementById('filter-figura').value;
+
+                table.setFilter(function(data) {
+                    // 1. Global Search (OR combination of multiple fields)
+                    let matchSearch = true;
+                    if (search) {
+                        const searchFields = [
+                            data.cod_del_molde, 
+                            data.descripcion, 
+                            data.sap_cod, 
+                            data.cod_ant, 
+                            data.familia, 
+                            data.figura
+                        ];
+                        matchSearch = searchFields.some(field => 
+                            field && String(field).toLowerCase().includes(search)
+                        );
+                    }
+
+                    // 2. Select Filters (AND combination with Search)
+                    const matchFamilia = !familia || data.familia === familia;
+                    const matchFigura = !figura || data.descripcion === figura;
+
+                    return matchSearch && matchFamilia && matchFigura;
+                });
+            }
+
+            function populateFilters(data) {
+                const familias = [...new Set(data.map(item => item.familia))].filter(Boolean).sort();
+                const figuras = [...new Set(data.map(item => item.descripcion))].filter(Boolean).sort();
+
+                const familiaSelect = document.getElementById('filter-familia');
+                const figuraSelect = document.getElementById('filter-figura');
+
+                // Keep "Todas" option
+                familiaSelect.innerHTML = '<option value="">Todas</option>';
+                figuraSelect.innerHTML = '<option value="">Todas</option>';
+
+                familias.forEach(f => {
+                    const option = document.createElement('option');
+                    option.value = f;
+                    option.textContent = f;
+                    familiaSelect.appendChild(option);
+                });
+
+                figuras.forEach(f => {
+                    const option = document.createElement('option');
+                    option.value = f;
+                    option.textContent = f;
+                    figuraSelect.appendChild(option);
+                });
+            }
+
+            document.getElementById('global-search').addEventListener('input', updateFilters);
+            document.getElementById('filter-familia').addEventListener('change', updateFilters);
+            document.getElementById('filter-figura').addEventListener('change', updateFilters);
+            document.getElementById('reset-filters').addEventListener('click', () => {
+                document.getElementById('global-search').value = '';
+                document.getElementById('filter-familia').value = '';
+                document.getElementById('filter-figura').value = '';
+                updateFilters();
             });
 
             // Helper to parse localized numbers (comma or dot)
@@ -388,24 +560,24 @@
             }
 
             // Auto-save on cell edit
-            table.on("cellEdited", function(cell){
+            table.on("cellEdited", function (cell) {
                 let rowData = cell.getRow().getData();
                 let id = rowData.id;
                 let field = cell.getField();
                 let newValue = cell.getValue();
 
-                if(!id) return;
+                if (!id) return;
 
                 if (typeof newValue === 'string' && newValue.includes(',')) {
                     newValue = newValue.replace(',', '.');
                 }
 
                 axios.put(`/api/base-iny/${id}`, { [field]: newValue })
-                .then(response => {
-                    cell.getRow().update(response.data);
-                    showToast("Guardado automáticamente");
-                })
-                .catch(error => showToast("Error al guardar celda", "error"));
+                    .then(response => {
+                        cell.getRow().update(response.data);
+                        showToast("Guardado automáticamente");
+                    })
+                    .catch(error => showToast("Error al guardar celda", "error"));
             });
 
             const entryForm = document.getElementById('base-iny-form');
@@ -415,13 +587,13 @@
             function populateForm(data) {
                 entryIdInput.value = data.id;
                 formTitle.innerHTML = `
-                    <span class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                    </span>
-                    Editando Registro ID: ${data.id}
-                `;
+                        <span class="bg-blue-100 text-blue-600 p-2.5 rounded-xl mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </span>
+                        Editando Registro ID: ${data.id}
+                    `;
 
                 Object.keys(data).forEach(key => {
                     const input = document.getElementById(key);
@@ -431,7 +603,7 @@
                     }
                 });
 
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showModal();
                 calculateFormFields();
             }
 
@@ -439,15 +611,37 @@
                 entryForm.reset();
                 entryIdInput.value = '';
                 formTitle.innerHTML = `
-                    <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                    </span>
-                    Nuevo Registro de Inyección
-                `;
+                        <span class="bg-indigo-100 text-indigo-600 p-2.5 rounded-xl mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </span>
+                        Nuevo Registro de Inyección
+                    `;
                 calculateFormFields();
             }
+
+            const formModal = document.getElementById('form-modal');
+            
+            function showModal() {
+                formModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function hideModal() {
+                formModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            document.getElementById('close-modal-btn').addEventListener('click', hideModal);
+            document.getElementById('modal-backdrop').addEventListener('click', hideModal);
+            
+            // Close modal on ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !formModal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
 
             const calcInputs = ['num_cavidades', 'ciclo_estandar_seg', 'peso_por_pieza_kg', 'peso_rama_kg', 'ciclo_real_seg', 'dias_corrida_minima', 'cajas_por_estiba', 'pzas_caja'];
             calcInputs.forEach(id => {
@@ -455,13 +649,14 @@
                 if (el) el.addEventListener('input', calculateFormFields);
             });
 
-            entryForm.addEventListener('submit', function(e) {
+            entryForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const formData = new FormData(entryForm);
                 const data = {};
 
                 formData.forEach((value, key) => {
-                    if (key !== 'id' && key !== 'cod_del_molde' && key !== 'descripcion' && key !== 'familia' && key !== 'codigo_caja' && key !== 'cod_ant' && key !== 'diametro' && key !== 'num_de_moldes' && key !== 'sap_cod') {
+                    const textFields = ['id', 'cod_del_molde', 'descripcion', 'familia', 'figura', 'codigo_caja', 'cod_ant', 'diametro', 'num_de_moldes', 'sap_cod'];
+                    if (!textFields.includes(key)) {
                         data[key] = value.replace(',', '.');
                     } else {
                         data[key] = value;
@@ -473,16 +668,23 @@
 
                 request.then(response => {
                     showToast(id ? "Registro actualizado" : "Registro creado");
-                    table.setData("/api/base-iny"); 
+                    table.setData("/api/base-iny");
                     resetForm();
+                    hideModal();
                 }).catch(error => showToast("Error al guardar", "error"));
             });
 
-            document.getElementById('cancel-btn').addEventListener('click', resetForm);
+            document.getElementById('cancel-btn').addEventListener('click', () => {
+                resetForm();
+                hideModal();
+            });
+            
             document.getElementById('show-add-form-btn').addEventListener('click', () => {
                 resetForm();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                document.getElementById('cod_del_molde').focus();
+                showModal();
+                setTimeout(() => {
+                    document.getElementById('cod_del_molde').focus();
+                }, 100);
             });
         });
     </script>

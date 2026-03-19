@@ -13,29 +13,11 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
             </span>
-            Nuevo Registro Diario
+            Crear Registro  
         </h2>
 
         <form id="produccion-form" class="space-y-6">
-            <!-- Top Row: Meta info -->
-            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Fecha</label>
-                    <input type="date" name="fecha" id="fecha" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Hora</label>
-                    <input type="time" name="hora" id="hora" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
-                </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Turno</label>
-                    <select name="turno" id="turno-select" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm"></select>
-                </div>
-                <div class="space-y-1 md:col-span-2">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Supervisor</label>
-                    <select name="supervisor_id" id="supervisor-select" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm"></select>
-                </div>
-            </div>
+            
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="space-y-1">
@@ -46,15 +28,11 @@
                     <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Estatus de Inyectora</label>
                     <select name="estatus_inyectora" id="estatus-select" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm"></select>
                 </div>
-                <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Modelo (Línea)</label>
-                    <select name="modelo" id="modelo-select" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm"></select>
-                </div>
             </div>
 
             <div class="grid grid-cols-1 gap-6">
                 <div class="space-y-1">
-                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Cod. Molde (SAP)</label>
+                    <label class="block text-sm font-semibold text-slate-600 uppercase tracking-widest">Cod. Molde </label>
                     <div class="relative">
                         <input type="text" name="cod_molde" id="cod_molde" required placeholder="Buscar molde..." class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
                         <button type="button" id="search-molde-btn" class="absolute right-2 top-2 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
